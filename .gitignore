@@ -28,6 +28,8 @@ next-env.d.ts
 # under tests/__screenshots__/ ARE committed so PRs visibly diff).
 playwright-report/
 test-results/
+# Gremlin Forge results file (summary.json + raw report.json), issue #106.
+.gremlin-forge/e2e/
 /playwright/.cache/
 
 # ---------------------------------------------------------------------------

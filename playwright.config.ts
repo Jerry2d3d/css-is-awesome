@@ -36,7 +36,23 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 2 : undefined,
-  reporter: [["html", { open: "never" }], ["list"]],
+  // The json reporter and Forge's results reporter write the results file
+  // Gremlin Forge reads (issue #106). summary.json is scrubbed; report.json is
+  // Playwright's raw output. Keep the reporter's snapshotPathTemplate the same
+  // as the one at the bottom of this config, so it finds each baseline.
+  reporter: [
+    ["html", { open: "never" }],
+    ["list"],
+    ["json", { outputFile: ".gremlin-forge/e2e/report.json" }],
+    [
+      "./tests/gremlin-results-reporter.cjs",
+      {
+        project: "css-is-awesome",
+        snapshotPathTemplate:
+          "{testDir}/__screenshots__/{testFilePath}/{arg}{-projectName}{-platform}{ext}",
+      },
+    ],
+  ],
 
   use: {
     baseURL: BASE_URL,
