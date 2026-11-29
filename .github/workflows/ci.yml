@@ -270,10 +270,16 @@ jobs:
       - name: Run Playwright tests
         run: npm test
 
+      # Uploaded on every run, so a green run leaves a record Gremlin Forge can
+      # read and a red one can be looked at without running it again (#106).
+      # report.json is not scrubbed; this job uses no secrets.
       - name: Upload Playwright report
-        if: failure()
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report
-          path: playwright-report/
+          path: |
+            playwright-report/
+            .gremlin-forge/e2e/
+          include-hidden-files: true
           retention-days: 7
