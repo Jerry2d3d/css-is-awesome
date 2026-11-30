@@ -53,6 +53,9 @@ const eslintConfig = [
       // spike/ is the EPIC-04 codegen evaluation — Node tooling, same as the
       // three above. It is not in the `files` manifest and does not ship.
       "spike/**",
+      // Gremlin Forge's results reporter (#106): copied unchanged from Forge,
+      // CommonJS Node tooling like bin/ and scripts/.
+      "tests/gremlin-results-reporter.cjs",
     ],
   },
 ];
