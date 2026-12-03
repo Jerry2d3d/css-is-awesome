@@ -1,8 +1,8 @@
 # EPIC v1.4-07 — MCP answers are current and findable
 
-**Status:** Planned — feature 1 ships in 1.23.0, feature 2 in the next `css-is-awesome-mcp` release
-**Effort estimate:** ~1 working day
-**Stories:** 4
+**Status:** Planned — features 1 and 3 ship in 1.23.0, feature 2 in the next `css-is-awesome-mcp` release
+**Effort estimate:** ~1.5 working days
+**Stories:** 6
 
 ## Mission
 
@@ -21,11 +21,22 @@ against the repo and npm the same day:
   and has no `fix_theme`, which the bundled server has. `README.md` says the
   package "is never out of sync". That sentence is false today.
 
+Forge's MCP-problems add-on of 2026-11-23, checked against `tools/list` on
+main 2026-11-30:
+
+- 0 of 35 tools carry `annotations.readOnlyHint`, though every tool only
+  reads. A client can't tell they're safe to run without asking.
+- `tools/list` is 19,532 bytes, the largest in the fleet. Four descriptions
+  are over 750 characters each: `theme_from_tokens`, `list_tokens`,
+  `fix_theme`, `list_themes`.
+
 ## Out of scope
 
 - New tokens. State words map onto the existing role tokens; there are no
   `--status-*` tokens (decided 2026-11-14).
 - Any change to what the bundled server in this package already answers.
+- Merging the nine `read_*` tools into one `read_doc`. It would break every
+  caller using today's names, and those tools are only 12% of the list.
 
 ## Features and stories
 
@@ -47,12 +58,24 @@ against the repo and npm the same day:
   newest cia (`npx css-is-awesome-mcp@latest`, or a fresh cache) and that
   `status.cia` reports which one it has. (S)
 
+### Feature 3 — Every tool says it only reads, and the list stays small (1.23.0)
+
+- [ ] **US-V14.07.3.1** Every tool in both servers has a `title` and
+  `annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false }`.
+  MCP coverage fails if any tool is missing them. (S)
+- [ ] **US-V14.07.3.2** The four longest descriptions (`theme_from_tokens`,
+  `list_tokens`, `fix_theme`, `list_themes`) are cut to what an agent needs to
+  pick the tool; the detail moves to the tool's own output. CI records the
+  `tools/list` size and fails if it grows past that. (S)
+
 ## Definition of done
 
 - [ ] `search_tokens("status")` returns the role tokens through both servers
 - [ ] A fresh `npx css-is-awesome-mcp` reports `status.cia` equal to npm `latest`
 - [ ] `fix_theme` is in the standalone package's tool list
 - [ ] No sentence in the README claims more than the package does
+- [ ] Every tool in both servers reports `readOnlyHint: true` and a `title`
+- [ ] `tools/list` is smaller than 19,532 bytes and CI stops it growing
 
 ## Risks
 
