@@ -34,11 +34,21 @@
 | 6 | Declined. A library with no database; read the records through ask 5. | — |
 | 7–8 | Declined. No agent team inside a styling library. | — |
 | 9 | Covered by the existing flow. "Proven" means a named story in a real project needs it, or two projects asked. The what-and-why is the commit message, which writes the changelog; tests are the CI gates. The owner's approval is Jerry merging the pull request and approving the release gates; there is no second approval. | — |
-| 10–11 | Declined as asked. Requests arrive as GitHub issues using a request template; the thread holds the decision and its reason. The MCP server stays read-only, so there is no `submit_request`. This log keeps recording accepted asks. | — |
+| 10–11 | Declined as asked. Requests arrive as a GitHub feature request issue; the thread holds the decision and its reason. The MCP server stays read-only, so there is no `submit_request`. This log keeps recording accepted asks. | — |
 | 12 | Declined. The open welcome to outside contributors stays. | — |
 | 13 | Declined as framed: there is no in-library gate to hand over. | — |
 | 14 | Done in 1.22.1: one wording per rule in `AGENTS.md`; `CONTRIBUTING.md` and the React sections of `css-is-awesome.instructions.md` marked as this repo's only; one hard-rule list in `llm.txt`, which the MCP `overview` prompt reads. | 1.22.1 |
 | 15 | Nothing waiting. Page surfaces shipped in 1.20.0 and the devlog in 1.22.0. | — |
+
+## MCP problems (2026-11-23 add-on, answered 2026-11-30)
+
+| # | Ask | Answer | Where |
+|---|---|---|---|
+| 1 | `readOnlyHint` + `title` on every tool, both servers | Accepted, with `idempotentHint: true` and `openWorldHint: false` too. | [v1.4-07](../epics/v1-4/EPIC-07-mcp-current-and-findable.md) feature 3, 1.23.0 |
+| 2 | Smaller tool list | Accepted with a change: no merged `read_doc`. The four longest descriptions are shortened instead, and CI stops the list growing. | [v1.4-07](../epics/v1-4/EPIC-07-mcp-current-and-findable.md) feature 3, 1.23.0 |
+
+Measured on main 2026-11-30: 35 tools, 19,532 bytes. Forge's 17,697 bytes
+for 34 tools came from the older standalone npx package.
 
 ## Pins
 
